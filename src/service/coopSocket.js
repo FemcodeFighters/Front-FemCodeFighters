@@ -1,5 +1,6 @@
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
+import { API_URL } from "../constants/env";
 
 let client = null;
 
@@ -7,7 +8,7 @@ export function connectToRoom(roomId, onStateUpdate) {
     if (client?.active) disconnectFromRoom();
 
     client = new Client({
-webSocketFactory: () => new SockJS("http://localhost:8080/ws-game"),        
+webSocketFactory: () => new SockJS(`${API_URL}/ws-game`),        
 reconnectDelay: 3000,
         onConnect: () => {
             client.subscribe(`/topic/game/${roomId}`, (message) => {
