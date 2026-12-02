@@ -1,3 +1,5 @@
+import { DEFAULT_CHARACTER } from "../../constants/character";
+
 function darken(hex, amount = 30) {
     if (!hex || typeof hex !== "string") return "#000000";
     try {
@@ -38,13 +40,13 @@ function lighten(hex, amount = 30) {
 
 export function generateCharacterFrames(character = {}, anim = "idle") {
     const {
-        skinColor = "#f5c5a3",
-        hairColor = "#7c3aed",
-        hairStyle = "ponytail",
-        eyeColor = "#2563eb",
-        outfitColor = "#1e1b4b",
-        accessory = "none",
-        outfit = "hoodie",
+        skinColor = DEFAULT_CHARACTER.skinColor,
+        hairColor = DEFAULT_CHARACTER.hairColor,
+        hairStyle = DEFAULT_CHARACTER.hairStyle,
+        eyeColor = DEFAULT_CHARACTER.eyeColor,
+        outfitColor = DEFAULT_CHARACTER.outfitColor,
+        accessory = DEFAULT_CHARACTER.accessory,
+        outfit = DEFAULT_CHARACTER.outfit,
     } = character || {};
 
     const hd = darken(hairColor, 30);
@@ -61,7 +63,7 @@ export function generateCharacterFrames(character = {}, anim = "idle") {
             </g>
         </svg>`;
 
-        // Vista del editor: el personaje entero en su propio lienzo de 80x160
+    // Vista del editor: el personaje entero en su propio lienzo de 80x160
     const previewWrap = (content) => `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 160">
             <ellipse cx="40" cy="156" rx="22" ry="4" fill="${hairColor}" opacity="0.2"/>
@@ -286,7 +288,7 @@ export function generateCharacterFrames(character = {}, anim = "idle") {
     };
 
     const anims = {
-                preview: [
+        preview: [
             previewWrap(
                 legsIdle + torso(0) + armL(10) + armR(-10) + headBase(0),
             ),
@@ -395,6 +397,5 @@ export function generateCharacterFrames(character = {}, anim = "idle") {
         ],
     };
 
-       
     return anims[anim] || anims.idle;
 }

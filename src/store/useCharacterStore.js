@@ -1,32 +1,7 @@
 import { create } from "zustand";
 import { EventBus } from "../game/EventBus";
-import {
-    getCharacter,
-    updateSkinColor,
-    updateHair,
-    updateEyeColor,
-    updateOutfit,
-    updateAccessory,
-    updateAll,
-    resetCharacter,
-} from "../service/playerApi";
-
-const defaultCharacter = {
-    skinColor: "#f5c5a3",
-    hairStyle: "ponytail",
-    hairColor: "#7c3aed",
-    eyeColor: "#2563eb",
-    outfit: "hoodie",
-    outfitColor: "#1e1b4b",
-    accessory: "none",
-    ultimateSkill: "FRIDAY_DEPLOY",
-    sprite: "player_default",
-    stats: {
-        hp: 100,
-        speed: 200,
-        attack: 10,
-    },
-};
+import { getCharacter, updateAll, resetCharacter } from "../service/playerApi";
+import { DEFAULT_CHARACTER } from "../constants/character";
 
 const useCharacterStore = create((set, get) => ({
     character: null,
@@ -46,11 +21,10 @@ const useCharacterStore = create((set, get) => ({
                 ultimateSkill:
                     data.ultimate_skill ||
                     data.ultimateSkill ||
-                    "FRIDAY_DEPLOY",
+                    DEFAULT_CHARACTER.ultimateSkill,
             };
 
             set({ character: mappedData, isLoading: false });
-
             EventBus.emit("character-data-updated", mappedData);
         } catch (error) {
             console.error("Fetch Character Error:", error);
@@ -77,11 +51,12 @@ const useCharacterStore = create((set, get) => ({
             throw error;
         }
     },
+
     setField: (field, value) => {
         set((state) => ({
             character: state.character
                 ? { ...state.character, [field]: value }
-                : { ...defaultCharacter, [field]: value },
+                : { ...DEFAULT_CHARACTER, [field]: value },
         }));
 
         const updatedChar = get().character;
@@ -121,43 +96,6 @@ const useCharacterStore = create((set, get) => ({
             console.error("Error en saveAll:", error);
         }
     },
-    saveSkinColor: async () => {
-        const char = get().character;
-        if (!char) return;
-        return await get().saveAttribute("tono de piel", updateSkinColor, [
-            char.skinColor,
-        ]);
-    },
-
-    saveHairStyle: async () => {
-        return await get().saveAttribute("pelo", updateHair, [
-            get().character.hairStyle,
-            get().character.hairColor,
-        ]);
-    },
-
-    saveEye: async () => {
-        return await get().saveAttribute("color de ojos", updateEyeColor, [
-            get().character.eyeColor,
-        ]);
-    },
-
-    saveOutfit: async () => {
-        return await get().saveAttribute("ropa", updateOutfit, [
-            get().character.outfit,
-            get().character.outfitColor,
-        ]);
-    },
-
-    saveAccessory: async () => {
-        return await get().saveAttribute("accesorio", updateAccessory, [
-            get().character.accessory,
-        ]);
-    },
-    setUltimate: (skillKey) =>
-        set((state) => ({
-            character: { ...state.character, ultimateSkill: skillKey },
-        })),
 
     reset: async () => {
         set({ isSaving: true, error: null });
@@ -173,7 +111,13 @@ const useCharacterStore = create((set, get) => ({
     },
 
     clearError: () => set({ error: null }),
-    clearCharacter: () => set({ character: null, error: null, isLoading: false, isSaving: false }),
+    clearCharacter: () =>
+        set({
+            character: null,
+            error: null,
+            isLoading: false,
+            isSaving: false,
+        }),
 }));
 
 export default useCharacterStore;

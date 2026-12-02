@@ -5,11 +5,6 @@ export const getProfile = async () => {
     return response.data;
 };
 
-export const getAllUsers = async () => {
-    const response = await api.get("/api/users");
-    return response.data;
-};
-
 export const updateEmail = async (email) => {
     const response = await api.patch("/api/users/email", { email });
     return response.data;

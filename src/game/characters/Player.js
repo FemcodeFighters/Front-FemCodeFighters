@@ -1,6 +1,7 @@
 import Character, { CharacterState } from "./Character";
 import { EventBus } from "../EventBus";
 import { mask, unmask } from "../../game/utils/Security";
+import { ULTIMATE_TUNING } from "../../constants/UltimateSkills";
 
 export default class Player extends Character {
     #ultimateEnergy;
@@ -156,9 +157,10 @@ export default class Player extends Character {
     _executeSpaghettiRain() {
         if (!this.scene || !this.active) return;
         const config = this.scene.registry.get("ultimateConfig");
-        const tickDamage = config?.tickDamage || 5;
-        const tickCount = config?.tickCount || 12;
-        const tickIntervalMs = config?.tickIntervalMs || 400;
+        const tickDamage = config?.tickDamage || ULTIMATE_TUNING.tickDamage;
+        const tickCount = config?.tickCount || ULTIMATE_TUNING.tickCount;
+        const tickIntervalMs =
+            config?.tickIntervalMs || ULTIMATE_TUNING.tickIntervalMs;
 
         const { width, height } = this.scene.scale;
 
@@ -361,7 +363,7 @@ export default class Player extends Character {
     _executeGitClone() {
         if (!this.scene || !this.active) return;
         const config = this.scene.registry.get("ultimateConfig");
-        const cloneDamage = config?.cloneDamage ?? 35;
+        const cloneDamage = config?.cloneDamage || ULTIMATE_TUNING.cloneDamage;
         const dir = this.facingRight ? 1 : -1;
         const resolveTargetX = () => {
             const target =
@@ -500,8 +502,9 @@ export default class Player extends Character {
     _executeFridayDeploy() {
         if (!this.scene || !this.active) return;
         const config = this.scene.registry.get("ultimateConfig");
-        const healAmount = config?.healAmount || 30;
-        const invincibilityMs = config?.invincibilityMs || 3000;
+        const healAmount = config?.healAmount || ULTIMATE_TUNING.healAmount;
+        const invincibilityMs =
+            config?.invincibilityMs || ULTIMATE_TUNING.invincibilityMs;
         const { width, height } = this.scene.scale;
         const CHARS = "01ABCDEFabcdef{}[]<>/=;:#@!~|$%*";
 

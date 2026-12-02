@@ -29,3 +29,14 @@ export const ULTIMATE_INFO = {
         stats: "DAMAGE: 35 | CO-OP FRIENDLY FIRE: 10%",
     },
 };
+
+// Valores de respaldo para los efectos visuales cuando la configuración del servidor no trae el dato
+// (por ejemplo, al dibujar la ultimate de otra jugadora). Mismos números que GameBalanceConfig.
+export const ULTIMATE_TUNING = {
+    healAmount: 30,
+    invincibilityMs: 3000,
+    tickDamage: 5,
+    tickCount: 12,
+    tickIntervalMs: 400,
+    cloneDamage: 35,
+};

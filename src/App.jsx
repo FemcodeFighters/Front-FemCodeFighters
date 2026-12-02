@@ -17,7 +17,6 @@ import {
 } from "./service/playerApi";
 import RankingUI from "./components/pages/Ranking/RankingUI";
 import ControlsOverlay from "./components/pages/ControlsOverlay/ControlsOverlay";
-import CombatPopUp from "./components/molecules/CombatPopUp/CombatPopUp";
 import CoopLobby from "./components/pages/CoopLobby/CoopLobby";
 import CoopRoom from "./components/pages/CoopRoom/CoopRoom";
 
@@ -501,7 +500,6 @@ function App() {
                             ⚠ {combatError}
                         </div>
                     )}
-                    <CombatPopUp />
                     <CombatHUD
                         playerHp={playerHp}
                         enemyHp={enemyHp}
@@ -525,7 +523,6 @@ function App() {
                             ⚠ {combatError}
                         </div>
                     )}
-                    <CombatPopUp />
                     <CombatHUD
                         playerHp={playerHp}
                         enemyHp={enemyHp}
