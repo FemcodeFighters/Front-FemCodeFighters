@@ -23,11 +23,11 @@ export default function SaveToast({ visible, onHide }) {
 
     if (phase === "hidden") return null;
 
-    return (
-        <div className={`${styles.toast} ${styles[phase]}`}>
+        return (
+        <div className={`${styles.toast} ${styles[phase]}`} role="status">
             <div className={styles.bar} />
             <div className={styles.content}>
-                <span className={styles.icon}>✓</span>
+                <span className={styles.icon} aria-hidden="true">✓</span>
                 <div className={styles.texts}>
                     <span className={styles.title}>DATOS GUARDADOS</span>
                     <span className={styles.sub}>// NEURAL SYNC COMPLETE</span>

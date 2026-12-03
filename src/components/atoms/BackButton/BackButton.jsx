@@ -2,8 +2,8 @@ import styles from "./BackButton.module.css";
 
 function BackButton({ onBack }) {
     return (
-        <button className={styles.backBtn} onClick={onBack}>
-            ← BACK
+        <button type="button" className={styles.backBtn} onClick={onBack}>
+            <span aria-hidden="true">←</span> BACK
         </button>
     );
 }
