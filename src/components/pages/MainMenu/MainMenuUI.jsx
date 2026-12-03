@@ -91,21 +91,20 @@ export default function MainMenuUI({
             />
             <div ref={particlesRef} className={styles.particles} />
             <div className={styles.content}>
-                <div className={styles.supertitle}>
+                <p className={styles.supertitle} aria-hidden="true">
                     // root@ragnarok:~$ ./game.exe
-                </div>
+                </p>
 
-                <div className={styles.titleRow}>
+                <h1 className={styles.titleRow}>
                     <span className={styles.titleWhite}>CODE</span>
                     <span className={styles.titleCyan}>FIGHTERS</span>
-                </div>
+                </h1>
 
-                <div className={styles.divider} />
+                <div className={styles.divider} aria-hidden="true" />
 
-                <div className={styles.tagline}>
+                <p className={styles.tagline}>
                     debug them all &gt;&gt; fight the stack
-                </div>
-
+                </p>
                 <div className={styles.buttons}>
                     <button className={styles.playBtn} onClick={handlePlay}>
                         <span>&gt; PLAY</span>
@@ -120,23 +119,37 @@ export default function MainMenuUI({
             </div>
             <div className={styles.version}>v0.1.0 — alpha</div>
             {showCredits && (
-                <div className={styles.creditsOverlay}>
-                    <div className={styles.creditsTitle}>// CREDITS</div>
-                    <div className={styles.creditsLabel}>DEVELOPED BY</div>
-                    <div className={styles.creditsValue}>JENNIFER CROS</div>
-                    <div style={{ height: 8 }} />
-                    <div className={styles.creditsLabel}>BUILT WITH</div>
-                    <div className={styles.creditsValueCyan}>
-                        PHASER 3 + REACT + VITE
-                    </div>
+                <section
+                    className={styles.creditsOverlay}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="credits-title"
+                >
+                    <h2 id="credits-title" className={styles.creditsTitle}>
+                        // CREDITS
+                    </h2>
+                    <dl style={{ textAlign: "center" }}>
+                        <dt className={styles.creditsLabel}>DEVELOPED BY</dt>
+                        <dd className={styles.creditsValue}>JENNIFER CROS</dd>
+                        <dt
+                            className={styles.creditsLabel}
+                            style={{ marginTop: 8 }}
+                        >
+                            BUILT WITH
+                        </dt>
+                        <dd className={styles.creditsValueCyan}>
+                            PHASER 3 + REACT + VITE
+                        </dd>
+                    </dl>
                     <button
+                        type="button"
                         className={styles.secondaryBtn}
                         onClick={onCloseCredits}
                         style={{ marginTop: 24 }}
                     >
-                        &lt; BACK
+                        <span aria-hidden="true">&lt;</span> BACK
                     </button>
-                </div>
+                </section>
             )}
         </main>
     );

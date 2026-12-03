@@ -26,22 +26,22 @@ export default function AuthUI({ onBack, onSuccess }) {
         setMode(mode === "login" ? "register" : "login");
     };
 
-    return (
-        <div className={styles.root}>
-            <div className={styles.grid} />
-            <div className={styles.scanlines} />
+        return (
+        <main className={styles.root}>
+            <div className={styles.grid} aria-hidden="true" />
+            <div className={styles.scanlines} aria-hidden="true" />
 
-            <BackButton onBack={onBack}/>
+            <BackButton onBack={onBack} />
 
-            <div className={styles.card}>
-                <div className={styles.title}>
+            <section className={styles.card} aria-labelledby="auth-heading">
+                <h1 className={styles.title}>
                     CODE<span>FIGHTERS</span>
-                </div>
-                <div className={styles.subtitle}>
+                </h1>
+                <h2 id="auth-heading" className={styles.subtitle}>
                     {mode === "login"
                         ? "// ACCEDE A TU CUENTA"
                         : "// CREA TU CUENTA"}
-                </div>
+                </h2>
 
                 <AuthForm
                     mode={mode}
@@ -50,7 +50,7 @@ export default function AuthUI({ onBack, onSuccess }) {
                     isLoading={isLoading}
                     error={error}
                 />
-            </div>
-        </div>
+            </section>
+        </main>
     );
 }

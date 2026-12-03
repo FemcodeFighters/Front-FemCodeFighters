@@ -6,9 +6,10 @@ import OptionButton from "../../atoms/OptionButton";
 import useCharacterStore from "../../../store/useCharacterStore";
 import SaveToast from "../../atoms/SaveToast/SaveToast";
 import BackButton from "../../atoms/BackButton/BackButton";
-import { ULTIMATE_INFO, DEFAULT_ULTIMATE } from "../../../constants/UltimateSkills";
-
-
+import {
+    ULTIMATE_INFO,
+    DEFAULT_ULTIMATE,
+} from "../../../constants/UltimateSkills";
 
 const SKIN_COLORS = ["#f5c5a3", "#e8a882", "#c68642", "#8d5524", "#4a2912"];
 const HAIR_COLORS = [
@@ -116,14 +117,9 @@ export default function CharacterEditor({
         return (
             <div className={styles.root}>
                 <div className={styles.grid} />
-                <div
-                    className={styles.loadingText}
-                >
+                <div className={styles.loadingText}>
                     // ERROR: PERFIL NEURAL NO ENCONTRADO
-                    <button
-                        onClick={onLogout}
-                        className={styles.logoutBtn}
-                    >
+                    <button onClick={onLogout} className={styles.logoutBtn}>
                         RELOGUEAR
                     </button>
                 </div>
@@ -133,13 +129,14 @@ export default function CharacterEditor({
 
     const skillKey = character?.ultimateSkill;
 
-const currentSkill = ULTIMATE_INFO[skillKey] || ULTIMATE_INFO[DEFAULT_ULTIMATE];
+    const currentSkill =
+        ULTIMATE_INFO[skillKey] || ULTIMATE_INFO[DEFAULT_ULTIMATE];
     return (
         <div className={styles.root}>
             <div className={styles.grid} />
             <div className={styles.scanlines} />
 
-            <BackButton onBack={onBack}/>
+            <BackButton onBack={onBack} />
 
             <div className={styles.topRight}>
                 <button className={styles.accountBtn} onClick={onEditAccount}>
@@ -150,22 +147,25 @@ const currentSkill = ULTIMATE_INFO[skillKey] || ULTIMATE_INFO[DEFAULT_ULTIMATE];
                 </button>
             </div>
 
-            <div className={styles.header}>
-                <div className={styles.headerTitle}>
+            <header className={styles.header}>
+                <h1 className={styles.headerTitle}>
                     CHARACTER <span>EDITOR</span>
-                </div>
-                <div className={styles.headerSub}>
+                </h1>
+                <p className={styles.headerSub} aria-hidden="true">
                     // CUSTOMIZE YOUR FIGHTER
-                </div>
-            </div>
+                </p>
+            </header>
 
             <div className={styles.content}>
-                <div className={styles.preview}>
-                    <div className={styles.previewLabel}>
+                <section
+                    className={styles.preview}
+                    aria-labelledby="preview-title"
+                >
+                    <h2 id="preview-title" className={styles.previewLabel}>
                         SINCRONIZACIÓN DE AVATAR
-                    </div>
+                    </h2>
                     <CharacterPreview character={character} size={180} />
-                </div>
+                </section>
 
                 <div className={styles.panel}>
                     <div className={styles.tabs}>

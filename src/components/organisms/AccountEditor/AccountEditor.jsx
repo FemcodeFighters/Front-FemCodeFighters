@@ -79,15 +79,16 @@ export default function AccountEditor({ onBack, onDeleteSuccess }) {
             <div className={styles.grid} />
             <div className={styles.scanlines} />
 
-            <BackButton onBack={onBack}/>
+            <BackButton onBack={onBack} />
 
-            <div className={styles.header}>
-                <div className={styles.headerTitle}>
+            <header className={styles.header}>
+                <h1 className={styles.headerTitle}>
                     ACCOUNT <span>EDITOR</span>
-                </div>
-                <div className={styles.headerSub}>// MANAGE YOUR ACCOUNT</div>
-            </div>
-
+                </h1>
+                <p className={styles.headerSub} aria-hidden="true">
+                    // MANAGE YOUR ACCOUNT
+                </p>
+            </header>
             {profile && (
                 <div className={styles.profileInfo}>
                     <span className={styles.profileLabel}>// USER:</span>
